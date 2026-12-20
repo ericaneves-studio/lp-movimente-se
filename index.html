@@ -26,11 +26,11 @@
 <script>
 const CONFIG = {
   checkout:        "[LINK_CHECKOUT]",          // link do checkout do livro impresso (todos os botões principais vão para cá)
-  precoTotal:      "R$ 59,90",            // linha abaixo do botão da primeira tela
+  precoTotal:      "R$ 69,90",            // linha abaixo do botão da primeira tela
   freteHero:       "frete incluso",
 
   impresso: {
-    preco:  "R$ 59,90",
+    preco:  "R$ 69,90",
     frete:  "incluso",
     envio:  "[prazo a confirmar]",
   },
@@ -40,7 +40,7 @@ const CONFIG = {
   bonus: {
     ativo:         true,
     valor:         "R$ 50,00",
-    valorSeparado: "R$ 109,90",                // impresso + digital comprados separados
+    valorSeparado: "R$ 119,90",                // impresso + digital comprados separados
     entrega:       "[formato e entrega da versão digital a confirmar]"
   },
 
@@ -266,6 +266,7 @@ section{position:relative;padding:130px 0}
 .ana .moldura img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .ana .moldura::after{content:"";position:absolute;inset:12px;border-radius:20px;border:1px solid rgba(255,255,255,.55)}
 .ana .assin{font:600 44px/1 var(--mao);color:var(--laranja);margin-top:26px;display:block}
+.ana .identidade{font:italic 500 clamp(20px,2vw,24px)/1.3 var(--serif);color:var(--laranja);margin:16px 0 0}
 .ana .lead{font:500 clamp(26px,2.8vw,36px)/1.22 var(--serif);color:var(--grafite);margin:20px 0 18px}
 .ana p{color:var(--grafite-2)}
 
@@ -696,7 +697,8 @@ footer b{display:block;font:italic 500 20px var(--serif);color:var(--grafite);ma
   <div class="wrap">
     <div class="ana-card rv">
       <span class="rotulo">Conheça a autora</span>
-      <p class="lead">Ana Maura é professora de Física e Química, cantora e pregadora.</p>
+      <p class="identidade">Filha amada do Aba Pai. Mãe típica e atípica.</p>
+      <p class="lead">Ana Maura é professora de Física e Química, cantora, palestrante, mentora de mulheres e empresária.</p>
       <div class="ana-hist">
         <p>Passou anos em sala de aula explicando as leis do movimento, enquanto na própria vida sentia que não saía do lugar. Orava, servia, cantava na igreja, tinha um mural inteiro de sonhos e continuava parada.</p>
         <p>Foi a Física que deu nome ao que ela vivia: inércia. E foi unindo a lousa e o altar que ela encontrou a saída, a ponto de tomar a decisão mais louca da vida dela. Uma decisão que começa com uma família que não cabia mais na própria cidade e termina num prédio abandonado de 40 anos. <em>O fim dessa história, ela conta no livro.</em></p>
