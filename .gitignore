@@ -1,0 +1,17 @@
+# só publica a página e as imagens que ela usa
+/*
+!/.gitignore
+!/index.html
+!/img/
+/img/*
+!/img/og.jpg
+!/img/ana_png.webp
+!/img/ana_praia.webp
+!/img/ana_praia_m.webp
+!/img/logo.webp
+!/img/mockup.webp
+!/img/pag/
+/img/pag/*
+!/img/pag/p017.webp
+!/img/pag/p078.webp
+!/img/pag/p095.webp

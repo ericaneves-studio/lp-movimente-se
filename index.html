@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Movimente-se, a física do propósito · o livro-manual de Ana Maura</title>
+<meta name="description" content="Você ora, serve, sonha e continua no mesmo lugar. Não é falta de fé. É inércia. O livro-manual de Ana Maura: uma lei do movimento, um princípio bíblico e um exercício em cada capítulo.">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Movimente-se, a física do propósito">
+<meta property="og:description" content="Saia da inércia, coloque o seu propósito em movimento. O livro-manual de Ana Maura.">
+<meta property="og:image" content="https://ericaneves-studio.github.io/lp-movimente-se/img/og.jpg">
+<meta property="og:url" content="https://ericaneves-studio.github.io/lp-movimente-se/">
+<meta name="theme-color" content="#FCFAF6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/ana_png.webp">
+
+<!-- =====================================================================
+     CONFIG — tudo o que falta confirmar fica aqui. NÃO inventar valores.
+     Enquanto um campo tiver [colchetes], ele aparece na página marcado em
+     pontilhado laranja, para ser fácil de achar e trocar.
+     ===================================================================== -->
+<script>
+const CONFIG = {
+  checkout:        "[LINK_CHECKOUT]",          // link do checkout do livro impresso (todos os botões principais vão para cá)
+  precoTotal:      "R$ 59,90",            // linha abaixo do botão da primeira tela
+  freteHero:       "frete incluso",
+
+  impresso: {
+    preco:  "R$ 59,90",
+    frete:  "incluso",
+    envio:  "[prazo a confirmar]",
+  },
+
+  // Bônus de lançamento: a versão digital vai de presente com o impresso.
+  // ATENÇÃO: o valor só é honesto se a versão digital for (ou vier a ser) vendida sozinha por esse preço.
+  bonus: {
+    ativo:         true,
+    valor:         "R$ 50,00",
+    valorSeparado: "R$ 109,90",                // impresso + digital comprados separados
+    entrega:       "[formato e entrega da versão digital a confirmar]"
+  },
+
+  suporteWhatsApp: "[LINK]",                   // ex.: https://wa.me/55DDDNUMERO
+  parcelamento:    "[parcelamento a confirmar]",
+  faqFrete:        "O frete já está incluso no preço. Prazo de envio: [a confirmar].",
+  faqPresente:     "[Kit presente a confirmar.]",
+
+  pixelMeta:       ""                          // ID do Pixel da Meta (só números). Vazio = sem pixel.
+};
+</script>
+
+<style>
+:root{
+  --branco:#FFFFFF; --off:#FCFAF6; --areia:#F6F1E8; --grafite:#2E2A27; --grafite-2:#5A534D; --cinza:#8C847C;
+  --laranja:#C2541C; --laranja-2:#D8692C; --dourado:#C2A266; --dourado-2:#E5D5B3;
+  --lousa:#2A2725; --giz:#F1ECE3;
+  --serif:"EB Garamond", Georgia, "Times New Roman", serif; --sans:"DM Sans", system-ui, -apple-system, sans-serif; --mao:"Caveat", cursive;
+  --r:22px; --sombra:0 1px 0 rgba(46,42,39,.04), 0 24px 48px -30px rgba(46,42,39,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--off);color:var(--grafite);font:400 17px/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;position:relative}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1140px,90vw);margin:0 auto;position:relative;z-index:2}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--grafite);line-height:1.08;letter-spacing:-.012em}
+h2{font-size:clamp(36px,4.8vw,62px)}
+h2 em{font-style:italic;color:var(--laranja)}
+section{position:relative;padding:130px 0}
+.areia{background-color:var(--areia)}
+.grade{background-image:linear-gradient(rgba(46,42,39,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(46,42,39,.045) 1px,transparent 1px);background-size:28px 28px}
+.rotulo{display:inline-flex;align-items:center;gap:12px;font:600 11.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--laranja)}
+.rotulo b{font:italic 500 15px/1 var(--serif);letter-spacing:0;color:var(--dourado)}
+.rotulo::before{content:"";width:30px;height:1px;background:var(--dourado)}
+.cab{max-width:780px;margin:0 auto 60px;text-align:center}
+.cab .rotulo{justify-content:center}
+.cab h2{margin-top:18px}
+.ph{outline:1.5px dashed var(--laranja);outline-offset:2px;border-radius:4px;background:rgba(194,84,28,.06)}
+
+/* ---------- botão ---------- */
+.cta-bloco{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.cta-linha{display:flex;align-items:center;gap:16px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:20px;min-height:62px;padding:8px 8px 8px 32px;border-radius:999px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,var(--laranja-2) 0%,var(--laranja) 55%,#B24A17 100%);color:#fff;font:600 16.5px/1 var(--sans);letter-spacing:.015em;text-decoration:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.12),0 18px 34px -16px rgba(194,84,28,.75),0 2px 6px -2px rgba(46,42,39,.2);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;-webkit-tap-highlight-color:transparent}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%);transform:translateX(-120%);animation:brilho 5.5s ease-in-out infinite 1.5s}
+@keyframes brilho{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn .ic{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--laranja);display:grid;place-items:center;overflow:hidden;flex:none;box-shadow:0 2px 8px -2px rgba(46,42,39,.25)}
+.btn .ic svg{width:18px;height:18px;grid-area:1/1;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.btn .ic svg+svg{transform:translateX(-200%)}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 40px -16px rgba(194,84,28,.85),0 2px 6px -2px rgba(46,42,39,.2)}
+.btn:hover .ic svg:first-child{transform:translateX(200%)}
+.btn:hover .ic svg+svg{transform:none}
+.btn:active{transform:translateY(0) scale(.985)}
+.vetor{width:58px;height:20px;color:var(--laranja);flex:none;animation:pulso-v 1.8s ease-in-out infinite}
+.vetor.esq{animation-name:pulso-e}
+@keyframes pulso-v{0%,100%{transform:translateX(0);opacity:.5}50%{transform:translateX(7px);opacity:1}}
+@keyframes pulso-e{0%,100%{transform:translateX(0);opacity:.5}50%{transform:translateX(-7px);opacity:1}}
+.preco-linha{font-size:14px;color:var(--grafite-2);line-height:1.5}
+.centro{align-items:center;text-align:center}
+
+/* ---------- escrita à mão (lousa / caderno) ---------- */
+.mao{font-family:var(--mao);font-weight:600;display:inline-block;line-height:1.1;white-space:nowrap}
+.js .mao{clip-path:inset(-40% 104% -40% -6%)}
+.js .on .mao{animation:escrever var(--d,1.2s) cubic-bezier(.45,.05,.55,.95) forwards var(--t,0s)}
+@keyframes escrever{to{clip-path:inset(-40% -6% -40% -6%)}}
+.traco{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.js .traco{stroke-dasharray:var(--l,600);stroke-dashoffset:var(--l,600)}
+.js .on .traco{animation:tracar var(--d,1s) cubic-bezier(.45,.05,.55,.95) forwards var(--t,0s)}
+@keyframes tracar{to{stroke-dashoffset:0}}
+
+/* ---------- trajetória A → B ---------- */
+#trajeto{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
+#trajeto .base{fill:none;stroke:rgba(194,162,102,.35);stroke-width:1;stroke-dasharray:2 7}
+#trajeto .linha{fill:none;stroke:var(--laranja);stroke-width:1.6;stroke-linecap:round}
+#trajeto .ponta{fill:var(--laranja)}
+#trajeto .ponta-halo{fill:rgba(194,84,28,.18)}
+#trajeto text{font:600 13px var(--sans);letter-spacing:.18em;fill:var(--laranja)}
+
+.marca{position:absolute;top:24px;left:0;right:0;z-index:3}
+.marca img{height:34px;width:auto}
+
+/* ---------- 1. HERO ---------- */
+.hero{padding:96px 0 0;overflow:hidden;background:radial-gradient(120% 90% at 78% 40%,#F7F0E4 0%,var(--off) 60%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(46,42,39,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(46,42,39,.04) 1px,transparent 1px);background-size:28px 28px;
+  -webkit-mask-image:radial-gradient(70% 80% at 75% 45%,#000 0%,transparent 75%);mask-image:radial-gradient(70% 80% at 75% 45%,#000 0%,transparent 75%)}
+.hero .txt{display:grid;grid-template-columns:1.08fr .92fr;grid-template-areas:"lanc vis" "h1 vis" "sub vis" "cta vis" "selos vis";column-gap:40px;align-content:center}
+.lanc{grid-area:lanc;display:inline-flex;align-items:center;gap:12px;font:600 11.5px/1 var(--sans);letter-spacing:.28em;color:var(--laranja);align-self:end;margin-top:40px}
+.lanc i{width:7px;height:7px;border-radius:50%;background:var(--laranja);box-shadow:0 0 0 0 rgba(194,84,28,.5);animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(194,84,28,.45)}80%,100%{box-shadow:0 0 0 12px rgba(194,84,28,0)}}
+.lanc span{width:30px;height:1px;background:var(--dourado)}
+.hero h1{grid-area:h1;font-size:clamp(34px,4.3vw,62px);margin:22px 0 24px;line-height:1.04}
+.hero h1 .vira{display:block;font-style:italic}
+.hero h1 .palavra{position:relative;display:inline-block;color:var(--laranja)}
+.hero h1 .inercia{display:inline-block}
+.hero h1 .sublinha{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.32em;color:var(--laranja);overflow:visible}
+.hero .sub{grid-area:sub;font-size:18px;color:var(--grafite-2);max-width:560px;margin-bottom:34px}
+.hero .sub i{font-family:var(--serif);font-size:1.08em;color:var(--grafite)}
+.hero .cta-bloco{grid-area:cta}
+.selos{grid-area:selos;display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 70px;font-size:13.5px;color:var(--grafite-2)}
+.selos span{display:inline-flex;align-items:center;gap:8px}
+.selos span::before{content:"";width:5px;height:5px;transform:rotate(45deg);border:1.3px solid var(--dourado)}
+
+.hero-vis{grid-area:vis;position:relative;height:min(700px,82vh);min-height:600px;align-self:end}
+.disco{position:absolute;left:50%;top:13%;width:86%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 40%,#FBF5EA,#F1E7D6);box-shadow:inset 0 0 0 1px rgba(194,162,102,.45)}
+.disco::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(194,162,102,.3)}
+.ana-png{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 30px 40px rgba(46,42,39,.18));
+  -webkit-mask-image:linear-gradient(#000 82%,transparent 99%);mask-image:linear-gradient(#000 82%,transparent 99%)}
+.formula{position:absolute;color:var(--grafite);opacity:.62;font-size:30px;z-index:2}
+.formula.f1{left:-2%;top:22%;transform:rotate(-6deg)}
+.formula.f2{right:-3%;top:16%;transform:rotate(5deg);font-size:27px}
+.formula.f3{left:-6%;top:62%;transform:rotate(-3deg);font-size:26px}
+.formula.f4{right:-4%;top:58%;font-size:25px;transform:rotate(4deg)}
+.seta-f{position:absolute;left:-1%;top:29%;width:120px;height:34px;color:var(--laranja);z-index:2;transform:rotate(-6deg)}
+.selo-flut{position:absolute;z-index:3;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(194,162,102,.4);border-radius:16px;padding:12px 16px;box-shadow:var(--sombra);display:flex;align-items:center;gap:12px;animation:flutua 6s ease-in-out infinite}
+.selo-flut b{font:500 32px/1 var(--serif);color:var(--laranja)}
+.selo-flut span{font-size:12.5px;line-height:1.3;color:var(--grafite-2)}
+.selo-flut.s1{left:-4%;bottom:21%}
+.selo-flut.s2{right:-5%;bottom:34%;animation-delay:-3s}
+@keyframes flutua{50%{transform:translateY(-8px)}}
+
+/* faixa dos capítulos (marquee) */
+.faixa{position:relative;z-index:2;border-top:1px solid rgba(194,162,102,.45);border-bottom:1px solid rgba(194,162,102,.45);background:var(--off);overflow:hidden;padding:18px 0}
+.faixa .trilho{display:flex;width:max-content;animation:corre 46s linear infinite}
+.faixa span{font:italic 500 30px/1 var(--serif);color:var(--grafite);padding:0 26px;display:inline-flex;align-items:center;gap:26px;white-space:nowrap}
+.faixa span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--laranja)}
+.faixa small{font:600 11px var(--sans);letter-spacing:.2em;color:var(--dourado);margin-right:12px;font-style:normal}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* ---------- 2. PONTO A ---------- */
+.pontoA .wrap{max-width:840px}
+.marcaA{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+.marcaA b{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--laranja);display:grid;place-items:center;font:500 21px var(--serif);color:var(--laranja)}
+.marcaA span{font:600 11.5px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--cinza)}
+.linhas-a p{font:500 clamp(25px,3.3vw,40px)/1.2 var(--serif);color:var(--grafite);padding:22px 0;border-top:1px solid rgba(194,162,102,.45);display:flex;gap:20px;align-items:center}
+.linhas-a p:last-child{border-bottom:1px solid rgba(194,162,102,.45)}
+.linhas-a svg{flex:none;width:58px;height:40px;overflow:visible}
+.linhas-a .tr{fill:none;stroke:var(--dourado);stroke-width:1.3;stroke-dasharray:3 4}
+.linhas-a .bl{fill:var(--laranja)}
+.mov-roda{transform-origin:29px 20px;animation:gira 2.4s linear infinite}
+.mov-freia{animation:freia 3s cubic-bezier(.05,.85,.25,1) infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes freia{0%{transform:translateX(0)}50%,90%{transform:translateX(34px);opacity:1}96%{opacity:0}97%{transform:translateX(0);opacity:0}100%{opacity:1}}
+.fecho-a{margin-top:38px;font-size:19px;color:var(--grafite-2);max-width:690px}
+.fecho-a b{color:var(--grafite);font-weight:600}
+
+/* ---------- 3. A VIRADA — lousa ---------- */
+.lousa{position:relative;border-radius:26px;background:radial-gradient(120% 90% at 30% 20%,#34302D 0%,var(--lousa) 55%,#221F1D 100%);color:var(--giz);
+  padding:54px 56px 50px;margin-bottom:56px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(194,162,102,.4),inset 0 0 0 9px #2F2B28,inset 0 0 0 10px rgba(194,162,102,.25),inset 0 0 90px rgba(0,0,0,.4),0 50px 90px -50px rgba(46,42,39,.75)}
+.lousa::before{content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lousa::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:40%;transform:translateY(-50%) rotate(-4deg);background:radial-gradient(closest-side,rgba(255,255,255,.05),transparent);pointer-events:none}
+.lousa .duas{display:grid;grid-template-columns:1fr 1fr;position:relative;z-index:1}
+.lousa .lado{padding:0 40px}
+.lousa .lado:first-child{padding-left:0;border-right:1px dashed rgba(241,236,227,.22)}
+.lousa .lado:last-child{padding-right:0}
+.lousa small{font:600 11px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:rgba(241,236,227,.55)}
+.lousa .titulo-giz{font-size:40px;margin:14px 0 4px;color:var(--giz);text-shadow:0 0 1px rgba(241,236,227,.6)}
+.lousa svg.cena{width:100%;height:130px;overflow:visible;margin:6px 0 18px;color:var(--giz)}
+.lousa .cena .laranja{color:#E7884F}
+.lousa p{font:500 23px/1.4 var(--serif);color:rgba(241,236,227,.92)}
+.virada .tese{font:italic 500 clamp(26px,3.3vw,42px)/1.25 var(--serif);text-align:center;max-width:880px;margin:0 auto}
+
+/* ---------- 4. ENTREGAS ---------- */
+.seis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:56px}
+.ent{background:var(--branco);border-radius:var(--r);padding:32px 30px 30px;border:1px solid rgba(194,162,102,.3);position:relative;overflow:hidden;box-shadow:var(--sombra);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.ent::before{content:"";position:absolute;left:30px;right:30px;top:0;height:2px;background:linear-gradient(90deg,var(--laranja),var(--dourado));transform:scaleX(.18);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.ent:hover{transform:translateY(-4px);box-shadow:0 30px 60px -34px rgba(46,42,39,.4)}
+.ent:hover::before{transform:scaleX(1)}
+.ent .n{font:italic 500 46px/1 var(--serif);color:var(--laranja)}
+.ent h3{font-size:26px;margin:16px 0 6px}
+.ent p{font-size:15.5px;color:var(--grafite-2)}
+
+/* ---------- 5. O QUE TEM DENTRO ---------- */
+.estacoes{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;position:relative;max-width:1000px;margin:0 auto}
+.col{position:relative}
+.col::before{content:"";position:absolute;left:28px;top:30px;bottom:30px;width:1px;background:repeating-linear-gradient(var(--dourado) 0 3px,transparent 3px 8px)}
+.est{display:flex;gap:20px;align-items:center;padding:14px 0;position:relative}
+.est>div{flex:1;min-width:0}
+.est .num{flex:none;width:56px;height:56px;border-radius:50%;background:var(--off);border:1px solid var(--dourado-2);display:grid;place-items:center;font:500 20px var(--serif);color:var(--laranja);position:relative;z-index:1;transition:background .4s,color .4s,border-color .4s,box-shadow .4s}
+.est .num::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--laranja);top:-4px;left:50%;margin-left:-3.5px;transform-origin:3.5px 32px;opacity:0}
+.est.on .num{background:var(--laranja);color:#fff;border-color:var(--laranja);box-shadow:0 10px 20px -10px rgba(194,84,28,.8)}
+.est.on .num::after{opacity:1;animation:gira 1.4s cubic-bezier(.4,0,.2,1) 1}
+.est h3{font-size:24px;line-height:1.15}
+.est p{font-size:15px;color:var(--grafite-2)}
+.extra{grid-column:1/-1;text-align:center;margin-top:20px;font-size:15.5px;color:var(--grafite-2)}
+.extra::before{content:"+ ";color:var(--laranja);font-weight:600}
+.metodo{max-width:880px;margin:76px auto 0;text-align:center}
+.trilho-m{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 8px;margin:12px 0 28px}
+.trilho-m span{padding:9px 17px;border-radius:999px;background:var(--branco);border:1px solid rgba(194,162,102,.45);font-size:14.5px;box-shadow:0 6px 14px -10px rgba(46,42,39,.3)}
+.trilho-m i{color:var(--laranja);font-style:normal}
+.metodo .ritmo{font:500 clamp(22px,2.6vw,30px)/1.3 var(--serif);color:var(--grafite)}
+.ficha{margin-top:18px;font-size:13.5px;color:var(--cinza);letter-spacing:.02em}
+.contas{display:grid;grid-template-columns:repeat(6,1fr);margin:76px 0 0;border-top:1px solid rgba(194,162,102,.45);border-bottom:1px solid rgba(194,162,102,.45)}
+.conta{padding:32px 14px;text-align:center;border-left:1px solid rgba(194,162,102,.3)}
+.conta:first-child{border-left:0}
+.conta b{display:block;font:500 56px/1 var(--serif);color:var(--laranja);font-variant-numeric:tabular-nums}
+.conta strong{display:block;font-weight:600;font-size:15px;margin-top:8px}
+.conta span{font-size:13px;color:var(--cinza);line-height:1.4;display:block}
+.miolo{display:flex;gap:20px;justify-content:center;margin-top:76px}
+.miolo figure{width:236px;flex:none}
+.miolo img{width:100%;border-radius:4px;box-shadow:0 26px 44px -26px rgba(46,42,39,.5),0 0 0 1px rgba(46,42,39,.06)}
+.miolo figure:nth-child(1){rotate:-3deg;translate:0 10px}
+.miolo figure:nth-child(3){rotate:3deg;translate:0 10px}
+.miolo figcaption{font:italic 500 16px var(--serif);color:var(--grafite-2);text-align:center;margin-top:14px}
+
+/* ---------- 6. PARA QUEM ---------- */
+.quem{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1000px;margin:0 auto}
+.quem>div{border-radius:var(--r);padding:42px 38px;background:var(--branco);border:1px solid rgba(194,162,102,.35);box-shadow:var(--sombra)}
+.quem>div.nao{background:transparent;border-style:dashed;box-shadow:none}
+.quem h3{font-size:31px;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.quem h3 i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 15px var(--sans);font-style:normal;flex:none}
+.quem .sim h3 i{background:var(--laranja);color:#fff}
+.quem .nao h3 i{border:1.5px solid var(--cinza);color:var(--cinza)}
+.quem p{color:var(--grafite-2)}
+
+/* ---------- 7. ANA ---------- */
+.ana .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:76px;align-items:center}
+.ana .moldura{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 70px -40px rgba(46,42,39,.5)}
+.ana .moldura img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.ana .moldura::after{content:"";position:absolute;inset:12px;border-radius:20px;border:1px solid rgba(255,255,255,.55)}
+.ana .assin{font:600 44px/1 var(--mao);color:var(--laranja);margin-top:26px;display:block}
+.ana .lead{font:500 clamp(26px,2.8vw,36px)/1.22 var(--serif);color:var(--grafite);margin:20px 0 18px}
+.ana p{color:var(--grafite-2)}
+
+/* ---------- 8. DEPOIMENTOS ---------- */
+.deps{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1000px;margin:0 auto 56px}
+.dep{position:relative;background:var(--branco);border-radius:var(--r);padding:40px 40px 32px;border:1px solid rgba(194,162,102,.3);box-shadow:var(--sombra);overflow:hidden}
+.dep:first-child{grid-column:1/-1;padding:52px 60px 40px}
+.dep q{quotes:none;display:block;position:relative;font:500 clamp(21px,2.1vw,25px)/1.42 var(--serif);color:var(--grafite)}
+.dep:first-child q{font-size:clamp(23px,2.6vw,31px)}
+.dep q::before{content:"“"}
+.dep q::after{content:"”"}
+.dep .autor{margin-top:20px;padding-top:16px;border-top:1px solid rgba(194,162,102,.35);font-size:14.5px;color:var(--cinza)}
+.dep .autor b{color:var(--grafite);font-weight:600}
+
+/* ---------- 9. OFERTA ---------- */
+.ofertas{display:grid;grid-template-columns:repeat(2,minmax(0,430px));justify-content:center;gap:22px}
+.ofertas.um{grid-template-columns:minmax(0,470px)}
+.card-of{position:relative;background:var(--branco);border-radius:28px;padding:40px 36px 36px;border:1px solid rgba(194,162,102,.45);display:flex;flex-direction:column;box-shadow:var(--sombra)}
+.card-of.destaque{border:1.5px solid var(--laranja);box-shadow:0 40px 80px -44px rgba(194,84,28,.6)}
+.card-of .img-of{height:200px;margin:-8px 0 20px;display:flex;justify-content:center}
+.card-of .img-of img{height:100%;width:auto;filter:drop-shadow(0 18px 20px rgba(46,42,39,.2))}
+.card-of h3{font-size:30px}
+.card-of .valor{font:500 52px/1.1 var(--serif);color:var(--laranja);margin:8px 0 16px;align-self:flex-start}
+.card-of .ancora{font-size:14.5px;color:var(--grafite-2);margin:-8px 0 20px;padding:10px 14px;border-radius:12px;background:var(--areia);border:1px solid rgba(194,162,102,.35)}
+.card-of .tag-lanc{align-self:flex-start;font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--laranja);border:1px solid rgba(194,84,28,.4);border-radius:999px;padding:7px 12px;margin-bottom:14px}
+.card-of h3 .so-bonus{font-style:italic;color:var(--laranja)}
+.pilha{margin:20px 0 22px;border-top:1px solid rgba(194,162,102,.45)}
+.pilha div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px dashed rgba(194,162,102,.5);font-size:15px;color:var(--grafite-2)}
+.pilha b{font-weight:600;color:var(--grafite);white-space:nowrap}
+.pilha s{color:var(--cinza);font-weight:400}
+.pilha em{font:italic 500 17px var(--serif);color:var(--laranja)}
+.pilha .sep{border-bottom:0}
+.pilha .sep b{font:500 20px var(--serif)}
+.voce-paga{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza)}
+.card-of ul{list-style:none;font-size:15px;color:var(--grafite-2);display:grid;gap:7px;margin-bottom:28px;flex:1}
+.card-of li{display:flex;gap:10px}
+.card-of li::before{content:"";flex:none;width:12px;height:1px;background:var(--dourado);margin-top:12px}
+.card-of .btn{width:100%;justify-content:space-between}
+.pag-seg{display:flex;justify-content:center;gap:8px 18px;margin-top:24px;font-size:13.5px;color:var(--cinza);flex-wrap:wrap}
+.pag-seg b{color:var(--grafite);font-weight:600}
+
+/* ---------- 10. GARANTIA ---------- */
+.garantia{display:flex;gap:32px;align-items:center;max-width:840px;margin:0 auto;padding:38px 44px;border-radius:var(--r);border:1px solid rgba(194,162,102,.5);background:var(--branco);box-shadow:var(--sombra)}
+.selo7{flex:none;width:108px;height:108px;border-radius:50%;border:1px solid var(--dourado);display:grid;place-items:center;text-align:center;position:relative}
+.selo7::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px dashed var(--dourado-2)}
+.selo7 b{font:500 42px/1 var(--serif);color:var(--laranja);display:block}
+.selo7 span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cinza)}
+.garantia p{color:var(--grafite-2)}
+.garantia p b{color:var(--grafite);font-weight:600}
+
+/* ---------- 11. FAQ ---------- */
+.faq .wrap{max-width:840px}
+details{border-bottom:1px solid rgba(194,162,102,.45)}
+details:first-of-type{border-top:1px solid rgba(194,162,102,.45)}
+summary{list-style:none;cursor:pointer;padding:24px 0;font:500 23px/1.3 var(--serif);display:flex;justify-content:space-between;gap:20px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary .mais{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--dourado);display:grid;place-items:center;color:var(--laranja);font:400 18px var(--sans);transition:transform .3s,background .3s,color .3s}
+details[open] summary .mais{transform:rotate(45deg);background:var(--laranja);color:#fff;border-color:var(--laranja)}
+details p{padding:0 48px 24px 0;color:var(--grafite-2)}
+
+/* ---------- 12. FECHAMENTO ---------- */
+.fim{text-align:center;padding:140px 0 130px}
+.fim .frase{font:500 clamp(32px,4.6vw,60px)/1.14 var(--serif);max-width:920px;margin:0 auto}
+.fim .frase span{display:block}
+.fim .caneta{position:relative;display:inline-block!important;font-style:italic;color:var(--laranja)}
+.fim .caneta svg{position:absolute;left:-3%;bottom:-.22em;width:106%;height:.36em;overflow:visible;color:var(--laranja)}
+.assinatura{margin:38px 0 40px;font:500 italic clamp(22px,2.4vw,28px) var(--serif);color:var(--grafite-2)}
+.assinatura .mv{display:inline-block;color:var(--grafite)}
+.assinatura .mv span{display:inline-block}
+footer{padding:40px 0 44px;text-align:center;font-size:13px;color:var(--cinza);background:var(--off);position:relative;z-index:2;border-top:1px solid rgba(194,162,102,.35)}
+footer b{display:block;font:italic 500 20px var(--serif);color:var(--grafite);margin-bottom:6px}
+
+/* ---------- botão fixo no celular ---------- */
+.fixo{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:none;transform:translateY(150%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.fixo.on{transform:none}
+.fixo .btn{width:100%;justify-content:space-between;min-height:60px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 34px -10px rgba(46,42,39,.5)}
+
+/* ---------- entradas suaves ---------- */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .est{opacity:0;transform:translateX(-14px);transition:opacity .5s ease,transform .5s ease}
+.js .est.entrou{opacity:1;transform:none}
+
+/* ---------- palavra viva ---------- */
+.js .inercia{opacity:0;transform:translateY(-38px) scaleY(1.06)}
+.js .inercia.cai{animation:pesada .8s cubic-bezier(.5,0,.75,0) forwards,assenta .45s cubic-bezier(.2,.8,.3,1) .8s forwards}
+@keyframes pesada{to{opacity:1;transform:translateY(0) scaleY(1)}}
+@keyframes assenta{0%{opacity:1;transform:translateY(0) scale(1.05,.88)}100%{opacity:1;transform:none}}
+.js .mv span{opacity:0;transform:translateX(-60px) skewX(-18deg);filter:blur(3px)}
+.js .mv.anda span{animation:acelera .9s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes acelera{to{opacity:1;transform:none;filter:none}}
+
+/* ---------- celular ---------- */
+@media (max-width:900px){
+  section{padding:88px 0}
+  .marca{top:16px}.marca img{height:26px}
+  .hero{padding:50px 0 0}
+  .hero .txt{grid-template-columns:1fr;grid-template-areas:"lanc" "h1" "vis" "cta" "sub" "selos"}
+  .lanc{margin-top:14px}
+  .hero h1{font-size:clamp(28px,7.7vw,40px);margin:12px 0 4px}
+  .hero-vis{height:282px;min-height:0;margin:0 -5vw 16px;overflow:hidden;align-self:auto}
+  .disco{top:6%;width:min(300px,78vw)}
+  .disco::after{display:none}
+  .ana-png{height:400px;top:0;bottom:auto;-webkit-mask-image:none;mask-image:none}
+  .hero-vis::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(transparent,var(--off))}
+  .formula{font-size:22px!important}
+  .formula.f1{left:5vw;top:10%}.formula.f2{right:4vw;top:8%}.formula.f3{left:4vw;top:auto;bottom:14%}.formula.f4{display:none}
+  .seta-f{left:5vw;top:22%;width:80px}
+  .selo-flut{display:none}
+  .hero .cta-bloco{align-items:stretch}
+  .hero .preco-linha{text-align:center;font-size:13px}
+  .hero .sub{font-size:16.5px;margin:24px 0 0}
+  .selos{font-size:13px;margin-bottom:46px}
+  .faixa span{font-size:22px;padding:0 18px;gap:18px}
+  .lousa{padding:36px 24px 34px;border-radius:20px}
+  .lousa .duas{grid-template-columns:1fr}
+  .lousa .lado{padding:0!important;border:0!important}
+  .lousa .lado:first-child{padding-bottom:30px!important;margin-bottom:30px;border-bottom:1px dashed rgba(241,236,227,.22)!important}
+  .lousa .titulo-giz{font-size:32px}
+  .lousa p{font-size:20px}
+  .quem,.ana .wrap,.estacoes,.deps{grid-template-columns:1fr}
+  .dep:first-child{padding:40px 28px 30px}.dep{padding:34px 28px 28px}
+  .estacoes{gap:0}
+  .seis{grid-template-columns:1fr 1fr;gap:12px}
+  .ent{padding:24px 18px}.ent .n{font-size:34px}.ent h3{font-size:21px}.ent p{font-size:14px}
+  .ent::before{left:18px;right:18px}
+  .contas{grid-template-columns:repeat(3,1fr)}
+  .conta{padding:24px 8px}.conta b{font-size:42px}
+  .conta:nth-child(4){border-left:0}
+  .conta:nth-child(n+4){border-top:1px solid rgba(194,162,102,.3)}
+  .miolo{gap:10px}.miolo figure{width:31%}
+  .miolo figcaption{font-size:13px}
+  .ana .wrap{gap:36px}
+  .ana .moldura{max-width:360px}
+  .ofertas,.ofertas.um{grid-template-columns:1fr}
+  .garantia{flex-direction:column;text-align:center;padding:32px 24px}
+  .cta-bloco{align-items:stretch}
+  .cta-bloco .btn{width:100%;justify-content:space-between}
+  .cta-bloco .vetor{display:none}
+  .fixo{display:block}
+  footer{padding-bottom:100px}
+}
+@media (max-width:420px){ .seis{grid-template-columns:1fr} .cab{margin-bottom:42px} }
+
+/* ---------- reduzir movimento ---------- */
+.sem-mov *,.sem-mov *::before,.sem-mov *::after{animation:none!important;transition:none!important}
+.sem-mov .rv,.sem-mov .est,.sem-mov .inercia,.sem-mov .mv span{opacity:1!important;transform:none!important;filter:none!important}
+.sem-mov .mao{clip-path:none!important}
+.sem-mov .traco{stroke-dashoffset:0!important}
+</style>
+<!-- META PIXEL: preencha CONFIG.pixelMeta (o código é carregado sozinho, com PageView e InitiateCheckout no clique) -->
+<style>
+/* ===== v4: ajustes de 20/12 ===== */
+.rotulo::before{display:none}
+.rotulo{gap:0}
+
+/* hero: Ana grande à direita */
+@media (min-width:901px){
+  .hero{padding:78px 0 0}
+  .hero .txt{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:1fr auto auto auto auto auto 1fr;grid-template-areas:"sp vis" "lanc vis" "h1 vis" "sub vis" "cta vis" "selos vis" "sp2 vis";column-gap:24px}
+  .lanc{margin-top:0}
+  .hero h1{font-size:clamp(34px,3.9vw,56px)}
+  .selos{margin-bottom:0}
+  .hero-vis{height:clamp(700px,calc(100vh + 20px),900px);margin-right:calc((100vw - min(1140px,90vw)) / -2)}
+  .disco{top:9%;width:min(640px,92%);left:46%}
+  .ana-png{left:46%}
+  .formula.f1{left:2%;top:26%;font-size:32px}
+  .formula.f2{right:auto;left:74%;top:14%;font-size:30px}
+  .selo-flut.s1{left:4%;bottom:16%}
+  .selo-flut.s2{right:auto;left:70%;bottom:30%}
+}
+
+/* ponto A: ícones */
+.linhas-a svg.ic-a{width:96px;height:58px}
+.ic-a .eixo{fill:none;stroke:var(--grafite-2);stroke-width:1.5;stroke-linecap:round}
+.linhas-a .tr{stroke-width:1.6}
+.ic-a text{font:600 17px var(--mao);fill:var(--grafite-2)}
+.ic-a .centro-o{fill:var(--dourado)}
+.ic-a .curva{color:var(--laranja);stroke-width:2.2}
+.ic-a .mov-roda{transform-origin:36px 22px}
+
+/* lousa: berço de Newton e broto */
+.lousa svg.cena{height:150px}
+.berco .b1{transform-origin:160px 16px;transform-box:view-box}
+.berco .b5{transform-origin:240px 16px;transform-box:view-box}
+.bola-l{fill:#D2692E}
+.js .bola-l{opacity:0;transition:opacity .4s 2.3s}
+.js .on .bola-l{opacity:1}
+.on .berco .b1{animation:bate-e 1.6s infinite 2.8s}
+.on .berco .b5{animation:bate-d 1.6s infinite 2.8s}
+@keyframes bate-e{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.2,.6,.4,1)}25%{transform:rotate(30deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}50%,100%{transform:rotate(0)}}
+@keyframes bate-d{0%,50%{transform:rotate(0);animation-timing-function:cubic-bezier(.2,.6,.4,1)}75%{transform:rotate(-30deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{transform:rotate(0)}}
+.fruto{fill:#D2692E;transform-origin:200px 36px;transform-box:view-box}
+.js .fruto{transform:scale(0)}
+.js .on .fruto{animation:brota .7s cubic-bezier(.3,1.6,.5,1) forwards 4.1s}
+@keyframes brota{to{transform:scale(1)}}
+.planta{transform-origin:200px 130px;transform-box:view-box}
+.on .planta{animation:balanca 5s ease-in-out infinite 4.8s}
+@keyframes balanca{0%,100%{transform:rotate(0)}30%{transform:rotate(2.2deg)}70%{transform:rotate(-1.8deg)}}
+
+/* entregas: ícones */
+.ent .topo{display:flex;justify-content:space-between;align-items:flex-start}
+.ent .ico{width:52px;height:52px;color:var(--laranja);overflow:visible}
+.ent .ico path,.ent .ico circle{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ent .ico .cheio{fill:currentColor;stroke:none}
+.ent .n{font:600 12px var(--sans);letter-spacing:.2em;color:var(--dourado)}
+.ent h3{margin-top:22px}
+.ent .pend{transform-origin:24px 6px;transform-box:view-box;animation:pendulo 2.4s ease-in-out infinite}
+@keyframes pendulo{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+.js .ent .ico{opacity:0;transform:translateY(6px);transition:opacity .6s .2s,transform .6s .2s}
+.js .ent.on .ico{opacity:1;transform:none}
+
+/* estações com o livro no meio */
+.estacoes{grid-template-columns:1fr minmax(220px,280px) 1fr;max-width:1140px;gap:0 44px;align-items:center}
+.livro-centro{display:flex;justify-content:center}
+.livro-centro img{width:100%;max-width:280px;filter:drop-shadow(0 30px 30px rgba(46,42,39,.25));animation:flutua 6s ease-in-out infinite}
+
+/* conheça a autora */
+.ana{padding:0 0 120px;background:var(--areia)}
+.ana .wrap{display:block}
+.ana-foto{position:relative;z-index:2;height:min(660px,52vw);overflow:hidden}
+.ana-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.ana-card{position:relative;z-index:3;max-width:880px;margin:-150px auto 0;background:var(--off);border-radius:30px;padding:56px 66px 50px;box-shadow:0 40px 90px -50px rgba(46,42,39,.55)}
+.ana .lead{font:500 clamp(28px,3vw,40px)/1.18 var(--serif);margin:18px 0 26px}
+.ana-hist p{font-size:17.5px;color:var(--grafite-2);margin-bottom:14px}
+.ana-hist em{font:italic 500 1.12em var(--serif);color:var(--grafite)}
+.ana .autoridade{font:italic 500 clamp(24px,2.5vw,31px)/1.3 var(--serif);color:var(--grafite);margin:28px 0 8px}
+.ana .assin{font-size:clamp(34px,3.6vw,46px);margin-top:14px;color:var(--laranja)}
+.ana .assin .mao{white-space:normal}
+
+@media (max-width:900px){
+  .hero-vis{height:310px}
+  .ana-png{height:440px}
+  .estacoes{grid-template-columns:1fr}
+  .livro-centro{order:-1;margin-bottom:24px}
+  .livro-centro img{max-width:190px}
+  .ana{padding-bottom:84px}
+  .ana-foto{height:420px}
+  .ana-foto img{object-position:50% 40%}
+  .ana-card{margin:-70px 4vw 0;padding:36px 24px 34px;border-radius:24px}
+  .ana-hist p{font-size:16.5px}
+  .ent h3{margin-top:16px}
+  .ent .ico{width:44px;height:44px}
+}
+.sem-mov .fruto,.sem-mov .bola-l,.sem-mov .ent .ico{transform:none!important;opacity:1!important}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+
+<svg id="trajeto" aria-hidden="true"><path class="base" id="trajBase"/><path class="linha" id="trajLinha"/><circle class="ponta-halo" id="pontaHalo" r="9"/><circle class="ponta" id="ponta" r="4"/><text id="rotA">A</text><text id="rotB">B</text></svg>
+
+<!-- ícone de seta usado nos botões -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="seta" viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<div class="marca"><div class="wrap"><img src="img/logo.webp" alt="Movimente-se, a física do propósito" height="34"></div></div>
+
+<!-- 1 · HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <span class="lanc"><i></i>LANÇAMENTO</span>
+      <h1>Você ora, serve, sonha e continua no mesmo lugar. <span class="vira">Não é falta de fé. É <span class="palavra"><span class="inercia">inércia.</span><svg class="sublinha escreve" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path class="traco" style="--t:1.4s;--d:.7s" stroke-width="3" d="M3 13 C50 6 120 5 197 11"/></svg></span></span></h1>
+      <p class="sub"><i>Movimente-se, a física do propósito</i> é o livro-manual de Ana Maura. Cada capítulo junta uma lei do movimento, um princípio bíblico e um exercício, para você terminar com uma frase de propósito, um projeto em andamento e um plano de 90 dias nas mãos.</p>
+      <div class="hero-vis escreve" id="heroVis">
+        <div class="disco" aria-hidden="true"></div>
+        <span class="formula f1 mao" style="--t:.6s" aria-hidden="true">F = m · a</span>
+        <span class="formula f2 mao" style="--t:1.3s" aria-hidden="true">p = m · v</span>
+        <img class="ana-png" src="img/ana_png.webp" alt="Ana Maura sorrindo, segurando o livro Movimente-se, a física do propósito" width="760" height="1435" fetchpriority="high">
+        <div class="selo-flut s1" aria-hidden="true"><b>108</b><span>páginas<br>16×23</span></div>
+        <div class="selo-flut s2" aria-hidden="true"><b>11</b><span>capítulos<br>00 a 10</span></div>
+      </div>
+      <div class="cta-bloco">
+        <div class="cta-linha"><a class="btn cta" href="#oferta">Quero meu livro <span class="ic"><svg><use href="#seta"/></svg><svg><use href="#seta"/></svg></span></a><svg class="vetor esq" viewBox="0 0 58 20" aria-hidden="true"><path d="M56 10H6M14 3 5 10l9 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p class="preco-linha"><span data-c="precoTotal"></span> · <span data-c="freteHero"></span><span class="so-bonus"> · versão digital de presente</span> · Pix e cartão · compra segura</p>
+      </div>
+      <div class="selos"><span>livro-manual 16×23</span><span>exercícios em todos os capítulos</span><span>garantia de 7 dias</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true"><div class="trilho" id="trilho">
+  <span><small>00</small>Posição inicial</span><span><small>01</small>Inércia</span><span><small>02</small>Referencial</span><span><small>03</small>Vetor</span><span><small>04</small>Massa</span><span><small>05</small>Atrito</span><span><small>06</small>Energia de ativação</span><span><small>07</small>Força e alavanca</span><span><small>08</small>Momento</span><span><small>09</small>Ação e reação</span><span><small>10</small>Nova posição</span>
+</div></div>
+
+<!-- 2 · RECONHECIMENTO — PONTO A -->
+<section class="pontoA">
+  <div class="wrap">
+    <div class="marcaA rv"><b>A</b><span>Ponto A</span></div>
+    <div class="linhas-a escreve">
+      <p class="rv"><svg class="ic-a" viewBox="0 0 72 44" aria-hidden="true"><path class="eixo" d="M4 38 H68"/><circle class="bl" cx="22" cy="29" r="9"/><text x="40" y="20">v = 0</text></svg>Você sabe que nasceu para algo mais, mas está parada.</p>
+      <p class="rv"><svg class="ic-a" viewBox="0 0 72 44" aria-hidden="true"><circle class="tr" cx="36" cy="22" r="16"/><circle class="centro-o" cx="36" cy="22" r="2"/><g class="mov-roda"><circle class="bl" cx="36" cy="6" r="5"/></g></svg>Você se mexe o dia inteiro e não sai do lugar.</p>
+      <p class="rv"><svg class="ic-a" viewBox="0 0 72 44" aria-hidden="true"><path class="eixo" d="M8 4 V38 H68"/><text x="12" y="10">v</text><text x="58" y="34">t</text><path class="traco curva" style="--t:.4s;--d:1.4s" d="M10 37 C18 6 30 6 38 20 S54 37 66 37"/></svg>Você começa tudo com força e para no meio.</p>
+    </div>
+    <p class="fecho-a rv"><b>Tem muita mulher cansada de andar em círculo: muito esforço, pouco deslocamento.</b> Se você se reconheceu, o problema tem nome. E tem saída.</p>
+  </div>
+</section>
+
+<!-- 3 · A VIRADA — lousa -->
+<section class="virada areia">
+  <div class="wrap">
+    <div class="cab rv"><span class="rotulo">A virada</span></div>
+    <div class="lousa rv">
+      <div class="duas">
+        <div class="lado escreve" id="ladoSala">
+          <small>A sala de aula</small>
+          <div><span class="titulo-giz mao" style="--t:.2s">1ª lei de Newton · 1687</span></div>
+          <svg class="cena berco" viewBox="0 0 400 150" aria-hidden="true">
+            <path class="traco" style="--t:1.1s;--d:1s" stroke-width="2" d="M128 132 V16 H272 V132 M100 132 H300"/>
+            <g class="b1"><path class="traco" style="--t:1.7s;--d:.4s" stroke-width="1" d="M160 16 V96"/><circle class="traco" style="--t:1.9s;--d:.5s" stroke-width="1.6" cx="160" cy="106" r="10"/></g>
+            <g><path class="traco" style="--t:1.8s;--d:.4s" stroke-width="1" d="M180 16 V96"/><circle class="traco" style="--t:2s;--d:.5s" stroke-width="1.6" cx="180" cy="106" r="10"/></g>
+            <g><path class="traco" style="--t:1.9s;--d:.4s" stroke-width="1" d="M200 16 V96"/><circle class="traco" style="--t:2.1s;--d:.5s" stroke-width="1.6" cx="200" cy="106" r="10"/></g>
+            <g><path class="traco" style="--t:2s;--d:.4s" stroke-width="1" d="M220 16 V96"/><circle class="traco" style="--t:2.2s;--d:.5s" stroke-width="1.6" cx="220" cy="106" r="10"/></g>
+            <g class="b5"><path class="traco" style="--t:2.1s;--d:.4s" stroke-width="1" d="M240 16 V96"/><circle class="bola-l" cx="240" cy="106" r="10"/></g>
+          </svg>
+          <p>Newton escreveu em 1687: todo corpo permanece como está até que uma força aja sobre ele.</p>
+        </div>
+        <div class="lado escreve" id="ladoAltar">
+          <small>O altar</small>
+          <div><span class="titulo-giz mao" style="--t:.9s">Tiago 2:17</span></div>
+          <svg class="cena broto" viewBox="0 0 400 150" aria-hidden="true">
+            <path class="traco" style="--t:1.5s;--d:.9s" stroke-width="1.8" d="M100 134 C160 131 240 136 300 132"/>
+            <path class="traco" style="--t:2.2s;--d:.4s" stroke-width="1.4" d="M192 134 C192 127 208 127 208 134"/>
+            <g class="planta">
+              <path class="traco" style="--t:2.5s;--d:1s" stroke-width="2" d="M200 130 C197 104 205 82 200 46"/>
+              <path class="traco" style="--t:3.2s;--d:.6s" stroke-width="1.6" d="M200 98 C182 96 168 84 164 68 C184 68 197 80 200 98 M200 98 C190 90 178 80 172 74"/>
+              <path class="traco" style="--t:3.6s;--d:.6s" stroke-width="1.6" d="M201 76 C218 72 232 60 236 44 C216 46 204 58 201 76 M201 76 C212 66 222 56 228 52"/>
+              <circle class="fruto" cx="200" cy="36" r="10"/>
+            </g>
+          </svg>
+          <p>A Bíblia já dizia de outro jeito: “a fé, se não tiver obras, por si só está morta” (Tiago 2:17).</p>
+        </div>
+      </div>
+    </div>
+    <p class="tese rv">Este manual nasceu do encontro dessas duas linguagens: a da sala de aula e a do altar.</p>
+  </div>
+</section>
+
+<!-- 4 · ENTREGAS -->
+<section class="entregas">
+  <div class="wrap">
+    <div class="cab rv"><span class="rotulo">Entregas</span><h2>O que você sai tendo <em>nas mãos</em></h2></div>
+    <div class="seis">
+      <div class="ent rv escreve"><div class="topo"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40 L38 10 M27 10 H38 V21"/><path d="M22 40 A14 14 0 0 0 18 30" stroke-width="1.2"/><circle class="cheio" cx="8" cy="40" r="2.6"/></svg><span class="n">01</span></div><h3>Frase de propósito</h3><p>Escrita com as suas palavras.</p></div>
+      <div class="ent rv escreve"><div class="topo"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 H44" stroke-width="1.2"/><circle cx="31" cy="29" r="9"/><path d="M5 22 H16 M3 29 H17 M7 36 H16"/></svg><span class="n">02</span></div><h3>Projeto em movimento</h3><p>Com o primeiro passo já dado.</p></div>
+      <div class="ent rv escreve"><div class="topo"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="cheio" cx="12" cy="24" r="2.6"/><path d="M12 24 C22 24 26 10 40 10 M12 24 H40 M12 24 C22 24 26 38 40 38 M36 6 L40 10 36 14 M36 20 L40 24 36 28 M36 34 L40 38 36 42"/></svg><span class="n">03</span></div><h3>Três planos “se… então…”</h3><p>Para os momentos em que você costuma travar.</p></div>
+      <div class="ent rv escreve"><div class="topo"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6 H38" stroke-width="2.2"/><g class="pend"><path d="M24 6 V31"/><circle class="cheio" cx="24" cy="36" r="5.5"/></g><path d="M14 36 A12 12 0 0 0 34 36" stroke-width="1" stroke-dasharray="2 3"/></svg><span class="n">04</span></div><h3>Hábito-âncora</h3><p>Com rastreador de 66 dias.</p></div>
+      <div class="ent rv escreve"><div class="topo"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42 H44" stroke-width="1.2"/><path d="M7 42 C14 6 30 6 39 38" stroke-dasharray="3 3"/><circle cx="39" cy="40" r="4"/><circle class="cheio" cx="39" cy="40" r="1.5"/><path d="M12 25 L15 20 M21 12 L26 11"/></svg><span class="n">05</span></div><h3>Plano de 90 dias</h3><p>Para viver o seu propósito.</p></div>
+      <div class="ent rv escreve"><div class="topo"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6 V40 H44" stroke-width="1.2"/><path d="M11 36 C20 35 25 26 30 20 S39 10 42 8"/><circle class="cheio" cx="11" cy="36" r="2.6"/><circle class="cheio" cx="42" cy="8" r="2.6"/></svg><span class="n">06</span></div><h3>Mapa do Movimento</h3><p>Preenchido no começo e no fim, para ver em números o quanto você se moveu.</p></div>
+    </div>
+    <div class="cta-bloco centro rv"><div class="cta-linha"><svg class="vetor" viewBox="0 0 58 20" aria-hidden="true"><path d="M2 10h50M44 3l9 7-9 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><a class="btn cta" href="#oferta">Quero meu livro <span class="ic"><svg><use href="#seta"/></svg><svg><use href="#seta"/></svg></span></a></div></div>
+  </div>
+</section>
+
+<!-- 5 · O QUE TEM DENTRO -->
+<section class="dentro areia">
+  <div class="wrap">
+    <div class="cab rv"><span class="rotulo">O que tem dentro</span><h2>11 estações <em>do trajeto</em></h2></div>
+    <div class="estacoes" id="estacoes">
+      <div class="col">
+        <div class="est"><span class="num">00</span><div><h3>Posição inicial</h3><p>onde você está?</p></div></div>
+        <div class="est"><span class="num">01</span><div><h3>Inércia</h3><p>por que você não sai do lugar</p></div></div>
+        <div class="est"><span class="num">02</span><div><h3>Referencial</h3><p>de onde você mede a sua vida</p></div></div>
+        <div class="est"><span class="num">03</span><div><h3>Vetor</h3><p>encontrar a sua direção</p></div></div>
+        <div class="est"><span class="num">04</span><div><h3>Massa</h3><p>o peso que você carrega</p></div></div>
+        <div class="est"><span class="num">05</span><div><h3>Atrito</h3><p>medos, crenças e vozes</p></div></div>
+      </div>
+      <div class="livro-centro rv"><img src="img/mockup.webp" alt="Livro Movimente-se, a física do propósito" loading="lazy" width="640" height="822"></div>
+      <div class="col">
+        <div class="est"><span class="num">06</span><div><h3>Energia de ativação</h3><p>por que o primeiro passo custa mais</p></div></div>
+        <div class="est"><span class="num">07</span><div><h3>Força e alavanca</h3><p>o que tens na mão?</p></div></div>
+        <div class="est"><span class="num">08</span><div><h3>Momento</h3><p>a força de quem não para</p></div></div>
+        <div class="est"><span class="num">09</span><div><h3>Ação e reação</h3><p>o seu movimento move outros</p></div></div>
+        <div class="est"><span class="num">10</span><div><h3>Nova posição</h3><p>o seu plano de 90 dias</p></div></div>
+      </div>
+      <p class="extra rv">carta de abertura e compromisso de movimento para assinar</p>
+    </div>
+
+    <div class="metodo rv">
+      <p>Cada capítulo segue o mesmo caminho:</p>
+      <div class="trilho-m"><span>cena real</span><i>→</i><span>a Física como na lousa</span><i>→</i><span>a ciência confirma</span><i>→</i><span>a Palavra diz</span><i>→</i><span>exercício</span><i>→</i><span>movimento do dia</span></div>
+      <p class="ritmo">Um capítulo por dia é o ritmo ideal. Tenha uma caneta por perto: este livro foi feito para ser riscado, preenchido e vivido.</p>
+      <p class="ficha">108 páginas · 16×23 · livro-manual com exercícios em todos os capítulos</p>
+    </div>
+
+    <div class="contas">
+      <div class="conta"><b data-n="11">0</b><strong>capítulos</strong><span>00 a 10, um por lei do movimento</span></div>
+      <div class="conta"><b data-n="66">0</b><strong>dias</strong><span>rastreador do hábito-âncora</span></div>
+      <div class="conta"><b data-n="90">0</b><strong>dias</strong><span>plano para viver o propósito</span></div>
+      <div class="conta"><b data-n="108">0</b><strong>páginas</strong><span>manual 16×23 para preencher</span></div>
+      <div class="conta"><b data-n="6">0</b><strong>entregas</strong><span>o que ela sai tendo nas mãos</span></div>
+      <div class="conta"><b data-n="1">0</b><strong>capítulo por dia</strong><span>ritmo ideal, feito para terminar</span></div>
+    </div>
+
+    <!-- FOTOS DO MIOLO: trocar pelas fotos do miolo PREENCHIDO quando chegarem (Mapa do Movimento, exercício, compromisso assinado) -->
+    <div class="miolo">
+      <figure class="rv"><img src="img/pag/p017.webp" alt="Página do exercício Mapa do Movimento" loading="lazy" width="640" height="920"><figcaption>Mapa do Movimento</figcaption></figure>
+      <figure class="rv"><img src="img/pag/p078.webp" alt="Página do hábito-âncora com rastreador" loading="lazy" width="640" height="920"><figcaption>Hábito-âncora</figcaption></figure>
+      <figure class="rv"><img src="img/pag/p095.webp" alt="Página do plano de 90 dias" loading="lazy" width="640" height="920"><figcaption>Plano de 90 dias</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · PARA QUEM É / NÃO É -->
+<section class="para-quem">
+  <div class="wrap">
+    <div class="quem">
+      <div class="sim rv"><h3>É para você</h3><p>Que ora, serve e sonha, mas sente que não sai do lugar. Que começa e para no meio. Que quer direção e constância, com fé e método.</p></div>
+      <div class="nao rv"><h3>Não é para você</h3><p>Se procura frase bonita para guardar na estante, nem promessa mágica sem movimento: aqui você vai riscar, preencher, assinar e dar um passo por dia.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · CONHEÇA A AUTORA -->
+<section class="ana" id="autora">
+  <div class="ana-foto"><picture><source media="(max-width:700px)" srcset="img/ana_praia_m.webp"><img src="img/ana_praia.webp" alt="Ana Maura sentada nas pedras, à beira-mar" loading="lazy" width="2000" height="857"></picture></div>
+  <div class="wrap">
+    <div class="ana-card rv">
+      <span class="rotulo">Conheça a autora</span>
+      <p class="lead">Ana Maura é professora de Física e Química, cantora e pregadora.</p>
+      <div class="ana-hist">
+        <p>Passou anos em sala de aula explicando as leis do movimento, enquanto na própria vida sentia que não saía do lugar. Orava, servia, cantava na igreja, tinha um mural inteiro de sonhos e continuava parada.</p>
+        <p>Foi a Física que deu nome ao que ela vivia: inércia. E foi unindo a lousa e o altar que ela encontrou a saída, a ponto de tomar a decisão mais louca da vida dela. Uma decisão que começa com uma família que não cabia mais na própria cidade e termina num prédio abandonado de 40 anos. <em>O fim dessa história, ela conta no livro.</em></p>
+        <p>Casada há 25 anos e mãe de 3, a Ana criou o movimento Mova-se &amp; Floresça para ajudar mulheres a sair da inércia com fé, método e movimento.</p>
+      </div>
+      <p class="autoridade">O método deste livro não nasceu da teoria. Ela fez primeiro com ela mesma.</p>
+      <span class="assin escreve" id="assinAna"><span class="mao" style="--t:.3s">Movimente-se, floresça e dê frutos</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · DEPOIMENTOS -->
+<section class="depoimentos">
+  <div class="wrap">
+    <div class="cab rv"><span class="rotulo">Depoimentos</span></div>
+    <div class="deps">
+      <article class="dep rv"><q>A Ana tem movimento. Ela junta a lousa e o altar: inércia, atrito, alavanca e embalo, lado a lado com a Palavra. Este livro não é para ser lido e guardado na estante. É um manual.</q><p class="autor"><b>Elaine Julião</b>, fundadora do Grupo Empreenda. Foi sustentada pelas ligações da Ana enquanto o filho estava na UTI.</p></article>
+      <article class="dep rv"><q>A inércia não precisa ser um destino, mas uma condição que pode ser superada por meio de decisões.</q><p class="autor"><b>Pastor Isaías Martins Rodrigues</b></p></article>
+      <article class="dep rv"><q>Seu maior troféu não está naquilo que conquista para si, mas nas vidas que consegue transformar por meio daquilo que aprende e compartilha.</q><p class="autor"><b>Jânsy Ferreira Moreira</b>, esposo da Ana, no prefácio. Caminham juntos há 25 anos.</p></article>
+    </div>
+    <div class="cta-bloco centro rv"><div class="cta-linha"><svg class="vetor" viewBox="0 0 58 20" aria-hidden="true"><path d="M2 10h50M44 3l9 7-9 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><a class="btn cta" href="#oferta">Quero meu livro <span class="ic"><svg><use href="#seta"/></svg><svg><use href="#seta"/></svg></span></a></div></div>
+  </div>
+</section>
+
+<!-- 9 · OFERTA -->
+<section class="oferta areia" id="oferta">
+  <div class="wrap">
+    <div class="cab rv"><span class="rotulo">Oferta</span></div>
+    <div class="ofertas um" id="ofertas">
+      <div class="card-of destaque rv">
+        <div class="img-of"><img src="img/mockup.webp" alt="" loading="lazy" width="640" height="822"></div>
+        <span class="tag-lanc so-bonus">Presente de lançamento</span>
+        <h3>Livro impresso<span class="so-bonus"> + versão digital</span></h3>
+        <div class="pilha so-bonus">
+          <div><span>Livro impresso · 108 páginas · 16×23</span><b data-c="impresso.preco"></b></div>
+          <div><span>Versão digital</span><b><s data-c="bonus.valor"></s> <em>de presente</em></b></div>
+          <div class="sep"><span>Comprando separado</span><b data-c="bonus.valorSeparado"></b></div>
+        </div>
+        <p class="voce-paga">No lançamento, você paga</p>
+        <div class="valor" data-c="impresso.preco"></div>
+        <ul>
+          <li>Exercícios em todos os capítulos</li>
+          <li><span>Frete: <span data-c="impresso.frete"></span></span></li>
+          <li><span>Envio: <span data-c="impresso.envio"></span></span></li>
+          <li class="so-bonus"><span data-c="bonus.entrega"></span></li>
+        </ul>
+        <a class="btn cta" href="#">Quero meu livro <span class="ic"><svg><use href="#seta"/></svg><svg><use href="#seta"/></svg></span></a>
+      </div>
+    </div>
+    <div class="pag-seg rv"><span><b>Pix</b> e cartão</span><span>·</span><span>compra segura</span></div>
+  </div>
+</section>
+
+<!-- 10 · GARANTIA -->
+<section class="garantia-sec" style="padding:76px 0 30px">
+  <div class="wrap">
+    <div class="garantia rv">
+      <div class="selo7"><div><b>7</b><span>dias</span></div></div>
+      <p><b>Você tem 7 dias para decidir com calma.</b> Se o livro não for para você, é só chamar no <a class="sup">WhatsApp de suporte</a> <span data-c="suporteWhatsApp" class="so-ph"></span> dentro do prazo que a gente resolve, sem burocracia. Livro com defeito é trocado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · PERGUNTAS FREQUENTES -->
+<section class="faq" style="padding-top:84px">
+  <div class="wrap">
+    <div class="cab rv"><span class="rotulo">Perguntas frequentes</span></div>
+    <details class="rv"><summary>É livro físico ou digital?<span class="mais" aria-hidden="true">+</span></summary><p>Físico: 108 páginas, 16×23, com exercícios em todos os capítulos.<span class="so-bonus"> Quem compra no lançamento recebe também a versão digital de presente. <span data-c="bonus.entrega"></span></span></p></details>
+    <details class="rv"><summary>Quantas páginas e capítulos?<span class="mais" aria-hidden="true">+</span></summary><p>108 páginas, 11 capítulos (00 a 10), com exercício e movimento do dia em cada um.</p></details>
+    <details class="rv"><summary>Nunca termino um livro. E agora?<span class="mais" aria-hidden="true">+</span></summary><p>Este foi feito para terminar: um capítulo por dia, manual curto, caneta na mão.</p></details>
+    <details class="rv"><summary>Como pago?<span class="mais" aria-hidden="true">+</span></summary><p>Pix e cartão <span data-c="parcelamento"></span>, em compra segura.</p></details>
+    <details class="rv"><summary>Qual o frete e o prazo?<span class="mais" aria-hidden="true">+</span></summary><p data-c="faqFrete"></p></details>
+    <details class="rv"><summary>Posso presentear?<span class="mais" aria-hidden="true">+</span></summary><p>Pode, e é um presente que move. <span data-c="faqPresente"></span></p></details>
+    <details class="rv"><summary>Como falo com o suporte?<span class="mais" aria-hidden="true">+</span></summary><p>Pelo <a class="sup">WhatsApp</a> <span data-c="suporteWhatsApp" class="so-ph"></span>.</p></details>
+  </div>
+</section>
+
+<!-- 12 · FECHAMENTO -->
+<section class="fim areia grade">
+  <div class="wrap">
+    <p class="frase rv"><span>A Física diz que toda ação gera uma reação.</span><span>Agora é a sua vez.</span><span class="caneta escreve" id="caneta">Pegue uma caneta.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path class="traco" style="--t:.5s;--d:.8s" stroke-width="2.6" d="M3 12 C60 5 130 6 197 10 M20 17 C80 12 140 13 185 15"/></svg></span></p>
+    <p class="assinatura"><span class="mv" id="mv" aria-label="Movimente-se,"></span> floresça e dê frutos</p>
+    <div class="cta-bloco centro"><div class="cta-linha"><svg class="vetor" viewBox="0 0 58 20" aria-hidden="true"><path d="M2 10h50M44 3l9 7-9 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><a class="btn cta" href="#oferta">Quero meu livro <span class="ic"><svg><use href="#seta"/></svg><svg><use href="#seta"/></svg></span></a></div></div>
+  </div>
+</section>
+
+<footer>
+  <b>Saia da inércia, coloque o seu propósito em movimento.</b>
+  © Ana Maura · Movimente-se, a física do propósito
+</footer>
+
+<div class="fixo" id="fixo"><a class="btn cta" href="#oferta">Quero meu livro <span class="ic"><svg><use href="#seta"/></svg><svg><use href="#seta"/></svg></span></a></div>
+
+<script>
+(() => {
+  const C = CONFIG, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches && !location.search.includes("movimento");
+  if (reduz) document.documentElement.classList.add("sem-mov");
+  const ehPH = v => typeof v === "string" && v.includes("[");
+  const pega = k => k.split(".").reduce((o, p) => o && o[p], C);
+
+  /* ---------- textos do CONFIG (o que ainda falta confirmar fica marcado) ---------- */
+  $$("[data-c]").forEach(el => {
+    const v = pega(el.dataset.c) ?? "";
+    if (el.classList.contains("so-ph")) { if (ehPH(v)) { el.textContent = v; el.classList.add("ph"); } else el.remove(); return; }
+    el.textContent = v; if (ehPH(v)) el.classList.add("ph");
+  });
+
+  /* ---------- checkout: todos os botões, levando junto as UTMs da URL ---------- */
+  const comUtm = url => {
+    if (!/^https?:/.test(url || "")) return null;
+    const u = new URL(url), q = new URLSearchParams(location.search);
+    q.forEach((v, k) => { if (/^(utm_.+|fbclid|gclid|src|sck)$/.test(k) && !u.searchParams.has(k)) u.searchParams.set(k, v); });
+    return u.toString();
+  };
+  const linkImp = comUtm(C.checkout);
+  $$(".cta").forEach(a => {
+    a.href = linkImp || "#oferta";                       // enquanto não houver link real, leva à oferta
+    a.addEventListener("click", () => { if (window.fbq) fbq("track", "InitiateCheckout"); });
+  });
+  if (!C.bonus.ativo) $$(".so-bonus").forEach(e => e.remove());
+  const sup = /^https?:/.test(C.suporteWhatsApp) ? C.suporteWhatsApp : null;
+  $$("a.sup").forEach(a => { if (sup) { a.href = sup; a.target = "_blank"; a.rel = "noopener"; } });
+
+  /* ---------- Pixel da Meta ---------- */
+  if (/^\d+$/.test(C.pixelMeta)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq("init", C.pixelMeta); fbq("track", "PageView");
+  }
+
+  /* ---------- faixa dos capítulos: duplica para girar sem emenda ---------- */
+  const tr = $("#trilho"); tr.innerHTML += tr.innerHTML;
+
+  /* ---------- "Movimente-se," letra por letra ---------- */
+  $("#mv").innerHTML = [..."Movimente-se,"].map((l, i) => `<span style="animation-delay:${(i * .045).toFixed(3)}s" aria-hidden="true">${l}</span>`).join("");
+
+  /* ---------- botão fixo no celular ---------- */
+  const fixo = $("#fixo");
+  let passouHero = false, ofertaVis = false;
+  const atualizaFixo = () => fixo.classList.toggle("on", passouHero && !ofertaVis);
+  new IntersectionObserver(([e]) => { passouHero = !e.isIntersecting && e.boundingClientRect.top < 0; atualizaFixo(); }).observe($(".hero .cta"));
+  const vistos = new Set();   // com a oferta ou o último botão na tela, o botão fixo sai
+  const ioF = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)); ofertaVis = vistos.size > 0; atualizaFixo(); }, { threshold: .05 });
+  ioF.observe($("#oferta")); ioF.observe($(".fim .cta"));
+
+  /* ---------- contadores ---------- */
+  const conta = el => {
+    const fim = +el.dataset.n; if (reduz) { el.textContent = fim; return; }
+    const t0 = performance.now(), dur = 1200 + Math.min(fim, 108) * 4;
+    const f = t => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(fim * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  };
+  const ioN = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ioN.unobserve(e.target); conta(e.target); } }), { threshold: .6 });
+  $$("[data-n]").forEach(e => ioN.observe(e));
+
+  if (reduz) { $$(".est").forEach(e => e.classList.add("entrou", "on")); $$(".escreve").forEach(e => e.classList.add("on")); return; }
+
+  /* ---------- escrita à mão: duração pelo tamanho do texto / do traço ---------- */
+  $$(".mao").forEach(m => { if (!m.style.getPropertyValue("--d")) m.style.setProperty("--d", Math.max(.6, m.textContent.length * .07).toFixed(2) + "s"); });
+  $$(".traco").forEach(p => { try { p.style.setProperty("--l", Math.ceil(p.getTotalLength()) + 2); } catch (e) {} });
+  const escreve = el => {
+    el.classList.add("on");
+  };
+  const ioW = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ioW.unobserve(e.target); escreve(e.target); } }), { threshold: .45 });
+  $$(".escreve").forEach(e => { if (e.id === "heroVis" || e.closest(".hero")) return; ioW.observe(e); });
+  setTimeout(() => $$(".hero .escreve").forEach(escreve), 350);
+
+  /* ---------- entradas suaves ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -5% 0px" });
+  $$(".rv").forEach(e => io.observe(e));
+
+  /* ---------- palavra viva ---------- */
+  setTimeout(() => $(".inercia").classList.add("cai"), 400);
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $("#mv").classList.add("anda"); o.disconnect(); } }, { threshold: 1 }).observe($("#mv"));
+
+  /* ---------- estações 00–10 entram em sequência ---------- */
+  const ests = $$(".est");
+  const ioE = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; ioE.unobserve(e.target);
+    const i = ests.indexOf(e.target) % 6;
+    setTimeout(() => { e.target.classList.add("entrou"); setTimeout(() => e.target.classList.add("on"), 260); }, i * 110);
+  }), { threshold: .5 });
+  ests.forEach(e => ioE.observe(e));
+
+  /* ---------- trajetória A → B atravessando as seções ---------- */
+  const svg = $("#trajeto"), linha = $("#trajLinha"), ponta = $("#ponta"), halo = $("#pontaHalo");
+  let L = 0, tabela = [];
+  function montarTrajeto() {
+    const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight;
+    svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const cont = Math.min(1140, W * .9), gut = (W - cont) / 2;
+    const xe = gut > 70 ? gut / 2 : 8, xd = W - xe;
+    const secs = $$("section"), y0 = secs[0].offsetTop + 90, ult = secs[secs.length - 1];
+    let lado = 0, x = xe, d = `M${x} ${y0}`;
+    secs.forEach((s, i) => {
+      const bot = s.offsetTop + s.offsetHeight;
+      if (i === secs.length - 1) { d += ` L${x} ${ult.offsetTop + ult.offsetHeight * .6}`; return; }
+      const nx = lado ? xe : xd;
+      d += ` L${x} ${bot - 46} C${x} ${bot + 6} ${nx} ${bot - 6} ${nx} ${bot + 46}`;
+      x = nx; lado = 1 - lado;
+    });
+    $("#trajBase").setAttribute("d", d); linha.setAttribute("d", d);
+    L = linha.getTotalLength(); linha.style.strokeDasharray = L;
+    tabela = []; for (let s = 0; s <= L; s += 12) tabela.push([s, linha.getPointAtLength(s).y]);
+    const a = linha.getPointAtLength(0), b = linha.getPointAtLength(L), rA = $("#rotA"), rB = $("#rotB");
+    rA.style.display = rB.style.display = gut > 70 ? "" : "none";
+    rA.setAttribute("x", a.x + (a.x < W / 2 ? 9 : -20)); rA.setAttribute("y", a.y - 10);
+    rB.setAttribute("x", b.x + (b.x < W / 2 ? 9 : -20)); rB.setAttribute("y", b.y + 22);
+    desenha();
+  }
+  function desenha() {
+    if (!L) return;
+    const alvo = scrollY + innerHeight * .62;
+    let s = 0; for (const [len, y] of tabela) { if (y <= alvo) s = len; else break; }
+    linha.style.strokeDashoffset = L - s;
+    const p = linha.getPointAtLength(s);
+    ponta.setAttribute("cx", p.x); ponta.setAttribute("cy", p.y); halo.setAttribute("cx", p.x); halo.setAttribute("cy", p.y);
+  }
+  let pend = false;
+  addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; desenha(); }); } }, { passive: true });
+  let rt, ultH = 0; const remonta = () => { clearTimeout(rt); rt = setTimeout(montarTrajeto, 150); };
+  addEventListener("resize", remonta); addEventListener("load", montarTrajeto);
+  new ResizeObserver(() => { const h = document.documentElement.scrollHeight; if (h !== ultH) { ultH = h; remonta(); } }).observe(document.body);
+  montarTrajeto();
+})();
+</script>
+</body>
+</html>
